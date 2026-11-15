@@ -8,7 +8,7 @@ class parentheses_balancer {
         return (ch == '(' || ch == '{' || ch == '[');
     }
 
-    static bool are_matching_pair(const char open_ch, const char closing_ch) {
+    static bool is_matching_pair(const char open_ch, const char closing_ch) {
         return (open_ch == '(' && closing_ch == ')') ||
                (open_ch == '{' && closing_ch == '}') ||
                (open_ch == '[' && closing_ch == ']');
@@ -25,7 +25,7 @@ public:
             if (is_opening(ch)) {
                 parentheses_stack.push(ch);
             } else {
-                if (parentheses_stack.empty() || !are_matching_pair(parentheses_stack.top(), ch)) {
+                if (parentheses_stack.empty() || !is_matching_pair(parentheses_stack.top(), ch)) {
                     return false;
                 }
                 parentheses_stack.pop();
